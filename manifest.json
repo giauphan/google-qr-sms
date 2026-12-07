@@ -20,7 +20,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://accounts.google.com/uplevelingstep/*"
+        "https://accounts.google.com/uplevelingstep/*",
+        "https://accounts.google.com/signin/continue*uplevelingstep*"
       ],
       "js": ["src/inject/uaSpoof.js"],
       "run_at": "document_start",

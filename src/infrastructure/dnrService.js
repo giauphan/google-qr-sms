@@ -20,13 +20,13 @@ const SCOPED_RESOURCE_TYPES = ["main_frame", "sub_frame", "xmlhttprequest", "oth
 
 /**
  * Registers Chrome declarativeNetRequest dynamic rules to enforce iPad Mini UA
- * on /uplevelingstep/*, /_/IdvUplevelingUi/*, and /_/AalUplevelingUi/*,
+ * on /uplevelingstep/*, /_/IdvUplevelingUi/*, /_/AalUplevelingUi/*, and /signin/continue*,
  * and iPhone UA on /devicephoneverification/*.
  * Normal sign-in routes (/v3/signin/*) are left untouched to avoid BotGuard blocks.
  */
 export function setupDnrRules() {
   return chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: [1, 2, 3, 4],
+    removeRuleIds: [1, 2, 3, 4, 5],
     addRules: [
       {
         id: 1,
@@ -64,6 +64,14 @@ export function setupDnrRules() {
         ...IPAD_RULE_BASE,
         condition: {
           urlFilter: "||accounts.google.com/_/AalUplevelingUi/*",
+          resourceTypes: SCOPED_RESOURCE_TYPES
+        }
+      },
+      {
+        id: 5,
+        ...IPAD_RULE_BASE,
+        condition: {
+          urlFilter: "||accounts.google.com/signin/continue*",
           resourceTypes: SCOPED_RESOURCE_TYPES
         }
       }
