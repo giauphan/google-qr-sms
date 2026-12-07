@@ -1,4 +1,5 @@
-import { RPC_IDS } from "../domain/constants.js";
+import { RPC_IDS, FALLBACK_STATUS_PATTERN } from "../domain/constants.js";
+import { enableDowngradeSessionSpoof } from "../infrastructure/dnrService.js";
 import {
   resolveShortVerifyUrl,
   fetchInitiateContext,
@@ -48,6 +49,10 @@ export async function downgradeQrUseCase({ qrUrl, pageTl, ensureRulesReady }) {
     at,
     tl
   });
+
+  if (FALLBACK_STATUS_PATTERN.test(ydResp)) {
+    await enableDowngradeSessionSpoof();
+  }
 
   return { ok: true, rid, ydResp };
 }

@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Google QR SMS Helper",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Downgrade Google mandatory cross-device QR code verification back to 6-digit SMS verification while maintaining iPad Mini environment.",
   "permissions": [
     "declarativeNetRequest",
-    "declarativeNetRequestWithHostAccess"
+    "declarativeNetRequestWithHostAccess",
+    "scripting"
   ],
   "host_permissions": [
     "https://accounts.google.com/*",

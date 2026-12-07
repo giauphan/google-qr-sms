@@ -1,4 +1,13 @@
 (() => {
+  // Clear session-wide downgrade spoofing when visiting regular sign-in steps
+  const isNormalLoginStep =
+    location.pathname.startsWith("/v3/signin/identifier") ||
+    location.pathname.startsWith("/v3/signin/challenge/pwd");
+  if (isNormalLoginStep && chrome?.runtime?.sendMessage) {
+    chrome.runtime.sendMessage({ action: "clearDowngradeSession" }).catch(() => {});
+    return;
+  }
+
   // Only mount helper panel on Cloud Console or QR verification page
   const isCloudConsole = location.hostname === "console.cloud.google.com";
   const isQrPage = location.pathname.includes("/challenge/iap/qrcode");
@@ -11,7 +20,7 @@
 
   const title = document.createElement("div");
   title.style.cssText = "font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;";
-  title.textContent = "⚡ Google QR SMS Helper v1.0.2";
+  title.textContent = "⚡ Google QR SMS Helper v1.0.3";
   panel.appendChild(title);
 
   const statusEl = document.createElement("div");
